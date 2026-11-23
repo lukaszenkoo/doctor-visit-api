@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Now Praxis Group | Meine Termine</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 45%, #eef7f5 100%);
+            color: #1f2937;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .main-content {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 55px 24px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #e8f0ff;
+            color: #2563eb;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            color: #64748b;
+        }
+
+        .filters {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #dbe3ec;
+            border-radius: 10px;
+            padding: 0 12px;
+            font-size: 0.92rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .filter-button,
+        .reset-button {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-button {
+            background: #2563eb;
+            color: white;
+        }
+
+        .reset-button {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 24px;
+            padding: 14px 16px;
+            border-radius: 12px;
+        }
+
+        .message.error {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+        }
+
+        .empty-state {
+            display: none;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .visits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .visit-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .visit-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .patient-name {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #0f172a;
+        }
+
+        .visit-details {
+            margin-top: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 12px 0;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            color: #1e293b;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-top: 36px;
+        }
+
+        .page-button {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #dbe3ec;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .page-button:disabled {
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .filters-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 22px;
+            }
+
+            .main-content {
+                padding: 35px 16px;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .visits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+    <header class="navbar">
+        <div class="logo">
+            Dr Now <span>Praxis Group</span>
+        </div>
+
+        <a href="/" class="nav-link">Zur Startseite</a>
+    </header>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div class="badge">ARZT TERMINPLAN</div>
+
+            <h1>Meine Termine</h1>
+
+            <p class="subtitle">
+                Hier finden Sie Ihre geplanten Patiententermine.
+            </p>
+        </div>
+
+        <div class="filters">
+            <div class="filters-grid">
+
+                <div class="form-group">
+                    <label for="patientName">Patient</label>
+                    <input
+                            type="text"
+                            id="patientName"
+                            placeholder="Name des Patienten">
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Grund</label>
+                    <input
+                            type="text"
+                            id="reason"
+                            placeholder="Grund des Besuchs">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateFrom">Datum von</label>
+                    <input
+                            type="date"
+                            id="dateFrom">
+                </div>
+
+                <div class="form-group">
+                    <label for="dateTo">Datum bis</label>
+                    <input
+                            type="date"
+                            id="dateTo">
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+                <button id="searchButton" class="filter-button">
+                    Suchen
+                </button>
+
+                <button id="resetButton" class="reset-button">
+                    Zurücksetzen
+                </button>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div id="emptyState" class="empty-state">
+            <h2>Keine Termine gefunden</h2>
+            <p>Für die ausgewählten Kriterien wurden keine Termine gefunden.</p>
+        </div>
+
+        <div id="visitsGrid" class="visits-grid"></div>
+
+        <div id="pagination" class="pagination">
+            <button id="previousButton" class="page-button">
+                Zurück
+            </button>
+
+            <span id="pageInfo" class="page-info"></span>
+
+            <button id="nextButton" class="page-button">
+                Weiter
+            </button>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    const token = localStorage.getItem("token");
+
+    const visitsGrid = document.getElementById("visitsGrid");
+    const messageBox = document.getElementById("message");
+    const emptyState = document.getElementById("emptyState");
+    const pagination = document.getElementById("pagination");
+
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+    const pageInfo = document.getElementById("pageInfo");
+
+    const patientNameInput = document.getElementById("patientName");
+    const reasonInput = document.getElementById("reason");
+    const dateFromInput = document.getElementById("dateFrom");
+    const dateToInput = document.getElementById("dateTo");
+
+    const searchButton = document.getElementById("searchButton");
+    const resetButton = document.getElementById("resetButton");
+
+    let currentPage = 0;
+    const pageSize = 6;
+
+    if (!token) {
+        showError("Sie sind nicht angemeldet.");
+        pagination.style.display = "none";
+    } else {
+        loadVisits();
+    }
+
+    async function loadVisits() {
+        clearMessage();
+
+        const params = new URLSearchParams();
+
+        params.append("page", currentPage);
+        params.append("size", pageSize);
+
+        if (patientNameInput.value.trim()) {
+            params.append("patientName", patientNameInput.value.trim());
+        }
+
+        if (reasonInput.value.trim()) {
+            params.append("reason", reasonInput.value.trim());
+        }
+
+        if (dateFromInput.value) {
+            params.append("dateFrom", dateFromInput.value);
+        }
+
+        if (dateToInput.value) {
+            params.append("dateTo", dateToInput.value);
+        }
+
+        try {
+            const response = await fetch(
+                "/api/v1/doctors/me/visits?" + params.toString(),
+                {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Ihre Termine konnten nicht geladen werden.");
+            }
+
+            const data = await response.json();
+
+            renderVisits(data.content);
+
+            if (data.totalElements === 0) {
+                emptyState.style.display = "block";
+                pagination.style.display = "none";
+                return;
+            }
+
+            emptyState.style.display = "none";
+            pagination.style.display = "flex";
+
+            pageInfo.textContent =
+                "Seite " +
+                (data.number + 1) +
+                " von " +
+                data.totalPages;
+
+            previousButton.disabled = data.first;
+            nextButton.disabled = data.last;
+
+        } catch (error) {
+            showError(error.message);
+            pagination.style.display = "none";
+        }
+    }
+
+    function renderVisits(visits) {
+        visitsGrid.innerHTML = "";
+
+        visits.forEach(visit => {
+            const card = document.createElement("div");
+            card.className = "visit-card";
+
+            card.innerHTML = `
+                <div class="visit-date">
+                    ${formatDate(visit.visitDate)} · ${formatTime(visit.visitTime)} Uhr
+                </div>
+
+                <h2 class="patient-name">
+                    ${visit.patientName}
+                </h2>
+
+                <div class="visit-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Grund des Besuchs</span>
+
+                        <span class="detail-value">
+                            ${visit.reason || "-"}
+                        </span>
+                    </div>
+                </div>
+            `;
+
+            visitsGrid.appendChild(card);
+        });
+    }
+
+    searchButton.addEventListener("click", function () {
+        currentPage = 0;
+        loadVisits();
+    });
+
+    resetButton.addEventListener("click", function () {
+        patientNameInput.value = "";
+        reasonInput.value = "";
+        dateFromInput.value = "";
+        dateToInput.value = "";
+
+        currentPage = 0;
+
+        loadVisits();
+    });
+
+    previousButton.addEventListener("click", function () {
+        if (currentPage > 0) {
+            currentPage--;
+            loadVisits();
+        }
+    });
+
+    nextButton.addEventListener("click", function () {
+        currentPage++;
+        loadVisits();
+    });
+
+    function formatDate(date) {
+        if (!date) {
+            return "-";
+        }
+
+        return new Date(date + "T00:00:00")
+            .toLocaleDateString("de-CH");
+    }
+
+    function formatTime(time) {
+        if (!time) {
+            return "-";
+        }
+
+        return time.substring(0, 5);
+    }
+
+    function showError(message) {
+        messageBox.className = "message error";
+        messageBox.textContent = message;
+    }
+
+    function clearMessage() {
+        messageBox.className = "message";
+        messageBox.textContent = "";
+    }
+</script>
+
+</body>
+</html>

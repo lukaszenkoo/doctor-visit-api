@@ -1,0 +1,267 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Now Praxis Group | Adminbereich</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 45%, #eef7f5 100%);
+            color: #1f2937;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .logout-button {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            color: #dc2626;
+        }
+
+        .main-content {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 55px 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #e8f0ff;
+            color: #2563eb;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            margin-bottom: 34px;
+            color: #64748b;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 28px;
+            text-decoration: none;
+            color: #0f172a;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+        }
+
+        .dashboard-card h2 {
+            margin: 0 0 10px;
+            font-size: 1.25rem;
+        }
+
+        .dashboard-card p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .card-label {
+            display: inline-block;
+            margin-bottom: 16px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .coming-soon {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        .coming-soon:hover {
+            transform: none;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .info-card {
+            margin-top: 30px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        }
+
+        .info-card h2 {
+            margin: 0 0 10px;
+            color: #0f172a;
+        }
+
+        .info-card p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 22px;
+            }
+
+            .main-content {
+                padding: 35px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <header class="navbar">
+        <div class="logo">
+            Dr Now <span>Praxis Group</span>
+        </div>
+
+        <button id="logoutButton" class="logout-button">
+            Abmelden
+        </button>
+    </header>
+
+    <main class="main-content">
+
+        <div class="badge">ADMINBEREICH</div>
+
+        <h1>Verwaltung</h1>
+
+        <p class="subtitle">
+            Verwalten Sie Ärzte, Patienten und Termine der Dr Now Praxis Group.
+        </p>
+
+        <section class="dashboard-grid">
+
+            <a href="/admin-doctors.html" class="dashboard-card">
+                <span class="card-label">ÄRZTE</span>
+
+                <h2>Ärzte verwalten</h2>
+
+                <p>
+                    Ärzte hinzufügen, bearbeiten, löschen und einem Standort zuweisen.
+                </p>
+            </a>
+
+            <div class="dashboard-card coming-soon">
+                <span class="card-label">PATIENTEN</span>
+
+                <h2>Patienten verwalten</h2>
+
+                <p>
+                    Patientenkonten und Profildaten verwalten.
+                </p>
+            </div>
+
+            <div class="dashboard-card coming-soon">
+                <span class="card-label">TERMINE</span>
+
+                <h2>Termine verwalten</h2>
+
+                <p>
+                    Arzttermine einsehen und verwalten.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="info-card">
+            <h2>Administratorbereich</h2>
+
+            <p>
+                Änderungen an Ärzten, Fachgebieten und Standorten werden ausschließlich
+                über den Administratorbereich vorgenommen.
+            </p>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        window.location.href = "/login.html";
+    }
+
+    document.getElementById("logoutButton")
+        .addEventListener("click", function () {
+            localStorage.removeItem("token");
+            window.location.href = "/login.html";
+        });
+</script>
+
+</body>
+</html>
+```

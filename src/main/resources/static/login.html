@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Now Praxis Group | Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 45%, #eef7f5 100%);
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 38px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 28px;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        h1 {
+            margin: 0;
+            text-align: center;
+            font-size: 1.8rem;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            margin: 10px 0 28px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #dbe3ec;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-size: 0.95rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .login-button {
+            width: 100%;
+            height: 50px;
+            border: none;
+            border-radius: 12px;
+            background: #2563eb;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 20px;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .message.error {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+        }
+
+        .register {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .register a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <div class="logo">
+        Dr Now <span>Praxis Group</span>
+    </div>
+
+    <h1>Anmelden</h1>
+
+    <p class="subtitle">
+        Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an.
+    </p>
+
+    <div id="message" class="message"></div>
+
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="mail">E-Mail</label>
+            <input
+                    type="email"
+                    id="mail"
+                    placeholder="name@example.com"
+                    required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Passwort</label>
+            <input
+                    type="password"
+                    id="password"
+                    placeholder="Passwort"
+                    required>
+        </div>
+
+        <button id="loginButton" class="login-button" type="submit">
+            Anmelden
+        </button>
+    </form>
+
+    <div class="register">
+        Noch kein Konto?
+        <a href="/register.html">Jetzt registrieren</a>
+    </div>
+</div>
+
+<script>
+    const loginForm = document.getElementById("loginForm");
+    const mailInput = document.getElementById("mail");
+    const passwordInput = document.getElementById("password");
+    const loginButton = document.getElementById("loginButton");
+    const messageBox = document.getElementById("message");
+
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        clearMessage();
+
+        const loginData = {
+            mail: mailInput.value.trim(),
+            password: passwordInput.value
+        };
+
+        loginButton.disabled = true;
+        loginButton.textContent = "Anmeldung läuft...";
+
+        try {
+            const response = await fetch("/api/v1/auth/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(loginData)
+            });
+
+            if (!response.ok) {
+                throw new Error("Ungültige E-Mail-Adresse oder Passwort.");
+            }
+
+            const data = await response.json();
+
+            localStorage.setItem("token", data.token);
+
+            const role = getRoleFromToken(data.token);
+
+            if (role === "PATIENT") {
+                window.location.href = "/visit-form.html";
+                return;
+            }
+
+            if (role === "DOCTOR") {
+                window.location.href = "/doctor-panel.html";
+                return;
+            }
+
+            if (role === "ADMIN") {
+                window.location.href = "/admin-panel.html";
+                return;
+            }
+            if (role === "RECEPTION") {
+                window.location.href = "/reception-panel.html";
+                return;
+            }
+            throw new Error("Unbekannte Benutzerrolle.");
+
+        } catch (error) {
+            showError(error.message);
+
+        } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "Anmelden";
+        }
+    });
+
+    function getRoleFromToken(token) {
+        const payloadPart = token.split(".")[1];
+
+        const base64 = payloadPart
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const payload = JSON.parse(
+            decodeURIComponent(
+                atob(base64)
+                    .split("")
+                    .map(char =>
+                        "%" +
+                        ("00" + char.charCodeAt(0).toString(16))
+                            .slice(-2)
+                    )
+                    .join("")
+            )
+        );
+
+        return payload.role;
+    }
+
+    function showError(message) {
+        messageBox.className = "message error";
+        messageBox.textContent = message;
+    }
+
+    function clearMessage() {
+        messageBox.className = "message";
+        messageBox.textContent = "";
+    }
+</script>
+
+</body>
+</html>

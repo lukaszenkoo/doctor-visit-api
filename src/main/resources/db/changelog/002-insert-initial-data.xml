@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-insert-praxises" author="Lukasz Pitula">
+
+        <sql>
+            insert into location
+                (name, city, street, postal_code, phone_number, mail)
+            values
+                ('Dr Now Praxis Zürich',
+                 'Zürich',
+                 'Bahnhofstrasse 80',
+                 '8001',
+                 '+41 44 555 10 10',
+                 'zuerich@drnow.ch');
+
+            insert into location
+                (name, city, street, postal_code, phone_number, mail)
+            values
+                ('Dr Now Praxis Bern',
+                 'Bern',
+                 'Spitalgasse 24',
+                 '3011',
+                 '+41 31 555 10 10',
+                 'bern@drnow.ch');
+
+            insert into location
+                (name, city, street, postal_code, phone_number, mail)
+            values
+                ('Dr Now Praxis Luzern',
+                 'Luzern',
+                 'Pilatusstrasse 18',
+                 '6003',
+                 '+41 41 555 10 10',
+                 'luzern@drnow.ch');
+        </sql>
+
+    </changeSet>
+
+    <changeSet id="002-insert-doctors" author="Lukasz Pitula">
+
+        <sql>
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Anna',
+                    'Keller',
+                    'GENERAL_MEDICINE',
+                    'anna.keller@drnow.ch',
+                    '$2y$10$XpvwnWfOEOou40Xc.F/d.ukEvpczYFARoNJWIQtys.Kw9DaL7cXjC',
+                    null,
+                    0
+                );
+
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Michael',
+                    'Baumann',
+                    'CARDIOLOGY',
+                    'michael.baumann@drnow.ch',
+                    '$2y$10$QUx8LiTJyL.l8RYfneqoJOYzsuQCBlKi0fCx6Z/NTIT5oEkwbcFdy',
+                    1,
+                    0
+                );
+
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Sophie',
+                    'Meier',
+                    'DERMATOLOGY',
+                    'sophie.meier@drnow.ch',
+                    '$2y$10$nB77j/BzM2Vu.jL/BSwLfuIFwCe07PoXbTsZI9l58bjk2HoHBLIMi',
+                    1,
+                    0
+                );
+
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Daniel',
+                    'Schneider',
+                    'GYNECOLOGY',
+                    'daniel.schneider@drnow.ch',
+                    '$2y$10$QbWxHaUQcZJS1skj0pk3C.VFN1qwyjLKtqekeo9pDZZVpB24JcFtG',
+                    1,
+                    0
+                );
+
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Laura',
+                    'Frei',
+                    'PEDIATRICS',
+                    'laura.frei@drnow.ch',
+                    '$2y$10$hN6lk7wv.AZp0GgTW3W7fuejNvgmmFL7o3uzcFdN5aTE8sZKW9MAm',
+                    1,
+                    0
+                );
+
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Markus',
+                    'Weber',
+                    'ORTHOPEDICS',
+                    'markus.weber@drnow.ch',
+                    '$2y$10$9tz2kFmZwrEkKBm/not2v.M0MelT0WwO0rYyh6C29L9LIPZ30Nv4O',
+                    1,
+                    0
+                );
+
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Julia',
+                    'Fischer',
+                    'ENDOCRINOLOGY',
+                    'julia.fischer@drnow.ch',
+                    '$2y$10$AXThMLc7muNI0PozYwNZBODIA2Qe5.7ADa9LQf6.GT5dNRP521BXm',
+                    1,
+                    0
+                );
+
+            insert into doctor
+            (first_name, last_name, specialty, mail, password, location_id, version)
+            values
+                (
+                    'Thomas',
+                    'Müller',
+                    'NEUROLOGY',
+                    'thomas.mueller@drnow.ch',
+                    '$2y$10$cbjQ0ER6teu/28r9yaXBseWia8OSKiiJOXwh.fL/PKJaINL/3eZVS',
+                    1,
+                    0
+                );
+        </sql>
+
+    </changeSet>
+
+    <changeSet id="003-insert-patients" author="Lukasz Pitula">
+
+        <sql>
+            insert into patient (first_name, last_name, birth_date, mail, password, phone_number, insurance_company, insurance_number)
+            values ( 'Lukas',
+                     'Meier',
+                     '1990-05-10',
+                     'lukas.meier@drnow-test.ch',
+                     '$2y$10$tjirpfdIWw4U6s55vvalIeXaQgaJkU0gL87DhVENLlW4CEmX2qTiC',
+                     '+41 79 111 22 33',
+                     'CSS',
+                     '756.1111.2222.33'
+                   );
+
+            insert into patient (first_name, last_name, birth_date, mail, password, phone_number, insurance_company, insurance_number)
+            values ('Anna',
+                    'Schmid',
+                    '1988-11-22',
+                    'anna.schmid@drnow-test.ch',
+                    '$2y$10$/ku5T/d0XQjMG8dMD127ZehwtX3SN1Aa3OsPFom2zge/NhOju.U06',
+                    '+41 79 444 55 66',
+                    'Helsana',
+                    '756.4444.5555.66'
+                   );
+
+            insert into patient (first_name, last_name)
+            values ('David', 'Müller');
+
+            insert into patient (first_name, last_name)
+            values ('Laura', 'Keller');
+
+            insert into patient (first_name, last_name)
+            values ('Simon', 'Frei');
+
+            insert into patient (first_name, last_name)
+            values ('Nina', 'Baumann');
+
+            insert into patient (first_name, last_name)
+            values ('Marco', 'Weber');
+
+            insert into patient (first_name, last_name)
+            values ('Sarah', 'Fischer');
+
+            insert into patient (first_name, last_name)
+            values ('Daniel', 'Schneider');
+
+            insert into patient (first_name, last_name)
+            values ('Julia', 'Brunner');
+        </sql>
+    </changeSet>
+
+
+    <changeSet id="004-insert-reception" author="Lukasz Pitula">
+        <sql>
+            insert into reception (first_name, last_name, mail, password)
+            VALUES ('Anna',
+                    'Müller',
+                    'anna.mueller@drnow.ch',
+                    '$2y$10$XpvwnWfOEOou40Xc.F/d.ukEvpczYFARoNJWIQtys.Kw9DaL7cXjC');
+
+        </sql>
+    </changeSet>
+</databaseChangeLog>

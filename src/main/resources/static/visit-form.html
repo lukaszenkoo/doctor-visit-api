@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Now Praxis Group | Termin buchen</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #eef4ff 0%, #f8fbff 45%, #eef7f5 100%);
+            color: #1f2937;
+        }
+
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 60px 20px;
+        }
+
+        .visit-card {
+            width: 100%;
+            max-width: 620px;
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: #e8f0ff;
+            color: #2563eb;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            margin-top: 10px;
+            margin-bottom: 28px;
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 26px;
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        input,
+        select {
+            width: 100%;
+            height: 48px;
+            border: 1px solid #dbe3ec;
+            border-radius: 12px;
+            padding: 0 14px;
+            background: white;
+            color: #0f172a;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+        }
+
+        select:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .submit-button {
+            width: 100%;
+            min-height: 50px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            margin-top: 8px;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.22);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 20px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+        }
+
+        .message.success {
+            display: block;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            color: #047857;
+        }
+
+        .footer-note {
+            margin-top: 24px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 18px 22px;
+            }
+
+            .main-content {
+                padding: 30px 16px;
+            }
+
+            .visit-card {
+                padding: 28px 22px;
+                border-radius: 18px;
+            }
+
+            .grid-two {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+    <header class="navbar">
+        <div class="logo">
+            Dr Now <span>Praxis Group</span>
+        </div>
+
+        <a href="/" class="back-link">Zur Startseite</a>
+    </header>
+
+    <main class="main-content">
+        <section class="visit-card">
+            <div class="badge">NEUER TERMIN</div>
+
+            <h1>Termin buchen</h1>
+
+            <p class="subtitle">
+                Wählen Sie einen Standort, einen Arzt sowie das gewünschte Datum.
+                Anschließend werden Ihnen nur die verfügbaren Uhrzeiten angezeigt.
+            </p>
+
+            <div class="info-box">
+                Termine sind zwischen <strong>08:00 Uhr</strong> und
+                <strong>18:00 Uhr</strong> möglich.
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <form id="visitForm">
+                <div class="form-group">
+                    <label for="locationId">Standort</label>
+
+                    <select id="locationId" required>
+                        <option value="" disabled selected>Standort auswählen</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorId">Arzt</label>
+
+                    <select id="doctorId" required disabled>
+                        <option value="" disabled selected>Zuerst einen Standort auswählen</option>
+                    </select>
+                </div>
+
+                <div class="grid-two">
+                    <div class="form-group">
+                        <label for="date">Datum</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitTime">Uhrzeit</label>
+
+                        <select id="visitTime" required disabled>
+                            <option value="" disabled selected>Zuerst Arzt und Datum auswählen</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Grund des Besuchs</label>
+
+                    <input
+                            type="text"
+                            id="reason"
+                            maxlength="200"
+                            placeholder="Zum Beispiel: Rückenschmerzen"
+                            required>
+                </div>
+
+                <button id="submitButton" class="submit-button" type="submit">
+                    Termin buchen
+                </button>
+            </form>
+
+            <div class="footer-note">
+                Dr Now Praxis Group
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    const token = localStorage.getItem("token");
+
+    const visitForm = document.getElementById("visitForm");
+    const locationSelect = document.getElementById("locationId");
+    const doctorSelect = document.getElementById("doctorId");
+    const dateInput = document.getElementById("date");
+    const visitTimeSelect = document.getElementById("visitTime");
+    const reasonInput = document.getElementById("reason");
+    const submitButton = document.getElementById("submitButton");
+    const messageBox = document.getElementById("message");
+
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.min = today;
+
+    if (!token) {
+        showError("Sie sind nicht angemeldet.");
+        submitButton.disabled = true;
+    }
+
+    async function loadLocations() {
+        try {
+            const response = await fetch("/api/v1/locations");
+
+            if (!response.ok) {
+                throw new Error("Die Standorte konnten nicht geladen werden.");
+            }
+
+            const locations = await response.json();
+
+            locations.forEach(location => {
+                const option = document.createElement("option");
+
+                option.value = location.id;
+                option.textContent = location.name + " - " + location.city;
+
+                locationSelect.appendChild(option);
+            });
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    locationSelect.addEventListener("change", async function () {
+        clearMessage();
+
+        doctorSelect.disabled = true;
+        visitTimeSelect.disabled = true;
+
+        doctorSelect.innerHTML =
+            '<option value="" disabled selected>Arzt auswählen</option>';
+
+        visitTimeSelect.innerHTML =
+            '<option value="" disabled selected>Zuerst Arzt und Datum auswählen</option>';
+
+        try {
+            const response = await fetch(
+                "/api/v1/doctors?locationId=" + locationSelect.value + "&size=100",
+                {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Die Ärzte konnten nicht geladen werden.");
+            }
+
+            const data = await response.json();
+
+            if (data.content.length === 0) {
+                throw new Error("Für diesen Standort sind keine Ärzte verfügbar.");
+            }
+
+            data.content.forEach(doctor => {
+                const option = document.createElement("option");
+
+                option.value = doctor.id;
+                option.textContent =
+                    doctor.firstName +
+                    " " +
+                    doctor.lastName +
+                    " - " +
+                    doctor.displayName;
+
+                doctorSelect.appendChild(option);
+            });
+
+            doctorSelect.disabled = false;
+
+        } catch (error) {
+            showError(error.message);
+        }
+    });
+
+    doctorSelect.addEventListener("change", loadAvailableSlots);
+    dateInput.addEventListener("change", loadAvailableSlots);
+
+    async function loadAvailableSlots() {
+        clearMessage();
+
+        visitTimeSelect.innerHTML =
+            '<option value="" disabled selected>Uhrzeit auswählen</option>';
+
+        visitTimeSelect.disabled = true;
+
+        const doctorId = doctorSelect.value;
+        const date = dateInput.value;
+
+        if (!doctorId || !date) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "/api/v1/doctors/" +
+                doctorId +
+                "/available-slots?date=" +
+                date,
+                {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Die verfügbaren Termine konnten nicht geladen werden.");
+            }
+
+            const slots = await response.json();
+
+            if (slots.length === 0) {
+                showError("Für diesen Tag sind keine freien Termine verfügbar.");
+                return;
+            }
+
+            slots.forEach(slot => {
+                const option = document.createElement("option");
+
+                option.value = slot;
+                option.textContent = slot.substring(0, 5);
+
+                visitTimeSelect.appendChild(option);
+            });
+
+            visitTimeSelect.disabled = false;
+
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    visitForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        clearMessage();
+
+        if (!token) {
+            showError("Sie sind nicht angemeldet.");
+            return;
+        }
+
+        const visitData = {
+            locationId: Number(locationSelect.value),
+            doctorId: Number(doctorSelect.value),
+            date: dateInput.value,
+            visitTime: visitTimeSelect.value,
+            reason: reasonInput.value.trim()
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Termin wird gebucht...";
+
+        try {
+            const response = await fetch("/api/v1/visits", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify(visitData)
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+
+                throw new Error(
+                    errorData.message || "Der Termin konnte nicht gebucht werden."
+                );
+            }
+
+            showSuccess("Ihr Termin wurde erfolgreich gebucht.");
+
+            visitForm.reset();
+
+            doctorSelect.disabled = true;
+            doctorSelect.innerHTML =
+                '<option value="" disabled selected>Zuerst einen Standort auswählen</option>';
+
+            visitTimeSelect.disabled = true;
+            visitTimeSelect.innerHTML =
+                '<option value="" disabled selected>Zuerst Arzt und Datum auswählen</option>';
+
+        } catch (error) {
+            showError(error.message);
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Termin buchen";
+        }
+    });
+
+    function showError(message) {
+        messageBox.className = "message error";
+        messageBox.textContent = message;
+    }
+
+    function showSuccess(message) {
+        messageBox.className = "message success";
+        messageBox.textContent = message;
+    }
+
+    function clearMessage() {
+        messageBox.className = "message";
+        messageBox.textContent = "";
+    }
+
+    loadLocations();
+</script>
+</body>
+</html>

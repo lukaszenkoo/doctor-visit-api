@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-insert-test-visits" author="Lukasz Pitula">
+        <sql>
+            INSERT INTO visit
+            (doctor_id, patient_id, start_date, end_date, duration_minutes, reason)
+            VALUES
+                (1, 1, '2026-09-25 09:00:00', '2026-09-25 09:30:00', 30, 'Kontrolle');
+
+            INSERT INTO visit
+            (doctor_id, patient_id, start_date, end_date, duration_minutes, reason)
+            VALUES
+                (2, 1, '2026-09-26 11:00:00', '2026-09-26 11:15:00', 15, 'Herzklopfen');
+
+            INSERT INTO visit
+            (doctor_id, patient_id, start_date, end_date, duration_minutes, reason)
+            VALUES
+                (1, 1, '2026-09-28 14:30:00', '2026-09-28 15:15:00', 45, 'Kontrolle');
+        </sql>
+
+    </changeSet>
+</databaseChangeLog>
