@@ -3,18 +3,17 @@ package pl.pitula.doctorvisit.model.mapper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Component;
 import pl.pitula.doctorvisit.configuration.VisitDurationProperties;
 import pl.pitula.doctorvisit.configuration.VisitTimeSlotProperties;
-import pl.pitula.doctorvisit.exceptionshandling.DoctorUnavailableException;
-import pl.pitula.doctorvisit.exceptionshandling.PatientUnavailableException;
-import pl.pitula.doctorvisit.exceptionshandling.VisitTimeOutOfRangeException;
+import pl.pitula.doctorvisit.exceptionshandling.*;
 import pl.pitula.doctorvisit.model.Location;
 import pl.pitula.doctorvisit.model.Visit;
 import pl.pitula.doctorvisit.model.command.VisitCommand;
 import pl.pitula.doctorvisit.repository.VisitRepository;
-import pl.pitula.doctorvisit.exceptionshandling.DoctorNotAvailableAtLocationException;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
@@ -38,6 +37,8 @@ public class VisitCreateValidator {
         LocalDateTime startDate = command.getDate().atTime(command.getVisitTime());
         LocalDateTime endDate = startDate.plusMinutes(duration);
 
+        validateVisitInPast(startDate);
+
         LocalTime startLimit = LocalTime.of(visitTimeSlotProperties.getStartHour(), visitTimeSlotProperties.getStartMinutes());
         LocalTime endLimit = LocalTime.of(visitTimeSlotProperties.getEndHour(), visitTimeSlotProperties.getEndMinutes());
 
@@ -51,6 +52,7 @@ public class VisitCreateValidator {
 
         validateDoctorAvailability(doctorId, startDate, endDate);
         validatePatientAvailability(patientId, startDate, endDate);
+
 
     }
 
@@ -102,6 +104,13 @@ public class VisitCreateValidator {
         final List<Visit> overlappingVisitsForPatient = visitRepository.findOverlappingVisitsForPatient(patientId, startDate, endDate);
         if (!overlappingVisitsForPatient.isEmpty()) {
             throw new PatientUnavailableException(patientId);
+        }
+    }
+
+    private void validateVisitInPast(LocalDateTime startDate) {
+        if (startDate.isBefore(LocalDateTime.now())) {
+            throw new VisitInPastException(startDate);
+
         }
     }
 }
