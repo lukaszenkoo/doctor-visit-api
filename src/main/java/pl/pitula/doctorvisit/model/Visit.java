@@ -26,11 +26,4 @@ public class Visit {
     @ManyToOne
     @JoinColumn(name = "location_id", nullable = false)
     private Location location;
-
-
-    public enum VisitType {
-        IN_PERSON,
-        VIDEO_CONSULTATION,
-        MIDWIFE
-    }
 }

@@ -52,6 +52,7 @@ public class DoctorService {
         updating.setMail(doctor.getMail());
         updating.setPassword(doctor.getPassword());
         updating.setLocation(doctor.getLocation());
+        updating.setActive(doctor.isActive());
         updating.setVersion(command.getVersion());
         return DoctorDto.toDto(doctorRepository.saveAndFlush(updating));
     }
