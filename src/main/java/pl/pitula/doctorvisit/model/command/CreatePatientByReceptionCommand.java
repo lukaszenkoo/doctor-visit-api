@@ -13,10 +13,18 @@ public class CreatePatientByReceptionCommand {
 
     @NotBlank(message = "first name cannot be blank")
     @Size(max = 30, message = "first name can have max 30 characters")
+    @Pattern(
+            regexp = ValidationPatterns.PERSON_NAME,
+            message = "first name can contain only letters; space, ' and - only between words"
+    )
     private String firstName;
 
     @NotBlank(message = "last name cannot be blank")
     @Size(max = 30, message = "last name can have max 30 characters")
+    @Pattern(
+            regexp = ValidationPatterns.PERSON_NAME,
+            message = "first name can contain only letters; space, ' and - only between words"
+    )
     private String lastName;
 
     @NotNull(message = "birth date cannot be null")

@@ -221,4 +221,16 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
+
+    @ExceptionHandler(VisitInPastException.class)
+    public ResponseEntity<FieldValidationError> handleVisitInPastException(VisitInPastException ex) {
+        FieldValidationError error = new FieldValidationError(
+                "VISIT_IN_PAST",
+                "VisitInPastException",
+                "visitTime",
+                ex.getVisitStart(),
+                ex.getMessage()
+        );
+        return ResponseEntity.badRequest().body(error);
+    }
 }
