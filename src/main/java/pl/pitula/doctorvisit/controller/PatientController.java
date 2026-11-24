@@ -36,7 +36,7 @@ public class PatientController {
     }
 
     @PutMapping("/me")
-    public ResponseEntity<PatientDto> updatePatient(@AuthenticationPrincipal Jwt jwt, @RequestBody EditPatientCommand command) {
+    public ResponseEntity<PatientDto> updatePatient(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody EditPatientCommand command) {
         return ResponseEntity.ok(patientService.editLoggedPatient(jwt.getSubject(), command));
     }
 
