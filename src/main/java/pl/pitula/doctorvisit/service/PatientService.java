@@ -35,7 +35,7 @@ public class PatientService {
         return PatientProfileDto.toDto(patient);
     }
 
-    @Transactional(readOnly = true) // po co tutaj getAllPatients ?
+    @Transactional(readOnly = true)
     public Page<PatientDto> searchPatients(PatientFilterDto filter, Pageable pageable) {
         Page<Patient> patientsByCriteria = patientRepository.findPatientsByCriteria(
                 filter.getFirstName(),
