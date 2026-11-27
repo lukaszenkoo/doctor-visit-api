@@ -1,11 +1,12 @@
 package pl.pitula.doctorvisit.repository;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import pl.pitula.doctorvisit.model.Visit;
+import pl.pitula.doctorvisit.model.dto.DoctorVisitDto;
+import pl.pitula.doctorvisit.model.dto.VisitDto;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -26,27 +27,31 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
             @Param("endDate") LocalDateTime endDate);
 
     @Query("""
-                SELECT v FROM Visit v
-                WHERE (
-                    :doctorName IS NULL OR
-                    LOWER(v.doctor.firstName) LIKE CONCAT('%', LOWER(:doctorName), '%')
-                    OR LOWER(v.doctor.lastName) LIKE CONCAT('%', LOWER(:doctorName), '%')
+            SELECT new pl.pitula.doctorvisit.model.dto.VisitDto(
+                d.firstName, d.lastName, v.startDate, v.reason)
+            FROM Visit v
+            JOIN v.doctor d
+            JOIN v.patient p
+            WHERE (
+                :doctorName IS NULL
+                OR LOWER(d.firstName) LIKE CONCAT('%', LOWER(:doctorName), '%')
+                OR LOWER(d.lastName) LIKE CONCAT('%', LOWER(:doctorName), '%')
+            )
+            AND (
+                :patientName IS NULL
+                OR LOWER(p.firstName) LIKE CONCAT('%', LOWER(:patientName), '%')
+                OR LOWER(p.lastName) LIKE CONCAT('%', LOWER(:patientName), '%')
+            )
+            AND (:reason IS NULL OR LOWER(v.reason) LIKE CONCAT('%', LOWER(:reason), '%'))
+            AND (
+                (:dateFrom IS NULL AND :dateTo IS NULL)
+                OR (
+                    (:dateFrom IS NULL OR v.startDate >= :dateFrom)
+                    AND (:dateTo IS NULL OR v.startDate <= :dateTo)
                 )
-                  AND (
-                    :patientName IS NULL OR
-                    LOWER(v.patient.firstName) LIKE CONCAT('%', LOWER(:patientName), '%')
-                    OR LOWER(v.patient.lastName) LIKE CONCAT('%', LOWER(:patientName), '%')
-                )
-                  AND (:reason IS NULL OR LOWER(v.reason) LIKE CONCAT('%', LOWER(:reason), '%'))
-                  AND (
-                        (:dateFrom IS NULL AND :dateTo IS NULL)
-                        OR (
-                            (:dateFrom IS NULL OR v.startDate >= :dateFrom)
-                            AND (:dateTo IS NULL OR v.startDate <= :dateTo)
-                        )
-                  )
+            )
             """)
-    Page<Visit> findVisitsByCriteria(
+    Page<VisitDto> findVisitsByCriteria(
             @Param("doctorName") String doctorName,
             @Param("patientName") String patientName,
             @Param("reason") String reason,
@@ -55,14 +60,17 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
             Pageable pageable
     );
 
-
     @Query("""
-            SELECT v FROM Visit v
-            WHERE v.doctor.mail = :mail
+            SELECT new pl.pitula.doctorvisit.model.dto.DoctorVisitDto(
+                p.firstName, p.lastName, v.startDate, v.reason)
+            FROM Visit v
+            JOIN v.doctor d
+            JOIN v.patient p
+            WHERE d.mail = :mail
               AND (
-                    :patientName IS NULL OR
-                    LOWER(v.patient.firstName) LIKE CONCAT('%', LOWER(:patientName), '%')
-                    OR LOWER(v.patient.lastName) LIKE CONCAT('%', LOWER(:patientName), '%')
+                    :patientName IS NULL
+                    OR LOWER(p.firstName) LIKE CONCAT('%', LOWER(:patientName), '%')
+                    OR LOWER(p.lastName) LIKE CONCAT('%', LOWER(:patientName), '%')
               )
               AND (:reason IS NULL OR LOWER(v.reason) LIKE CONCAT('%', LOWER(:reason), '%'))
               AND (
@@ -73,7 +81,7 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
                     )
               )
             """)
-    Page<Visit> findDoctorVisitsByCriteria(
+    Page<DoctorVisitDto> findDoctorVisitsByCriteria(
             @Param("mail") String mail,
             @Param("patientName") String patientName,
             @Param("reason") String reason,
@@ -83,13 +91,16 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
     );
 
     @Query("""
-            SELECT v
+            SELECT new pl.pitula.doctorvisit.model.dto.VisitDto(
+                d.firstName, d.lastName, v.startDate, v.reason)
             FROM Visit v
-            WHERE v.patient.mail = :mail
+            JOIN v.doctor d
+            JOIN v.patient p
+            WHERE p.mail = :mail
               AND (
-                    :doctorName IS NULL OR
-                    LOWER(v.doctor.firstName) LIKE CONCAT('%', LOWER(:doctorName), '%')
-                    OR LOWER(v.doctor.lastName) LIKE CONCAT('%', LOWER(:doctorName), '%')
+                    :doctorName IS NULL
+                    OR LOWER(d.firstName) LIKE CONCAT('%', LOWER(:doctorName), '%')
+                    OR LOWER(d.lastName) LIKE CONCAT('%', LOWER(:doctorName), '%')
               )
               AND (:reason IS NULL OR LOWER(v.reason) LIKE CONCAT('%', LOWER(:reason), '%'))
               AND (
@@ -100,7 +111,7 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
                     )
               )
             """)
-    Page<Visit> findPatientVisitsByCriteria(
+    Page<VisitDto> findPatientVisitsByCriteria(
             @Param("mail") String mail,
             @Param("doctorName") String doctorName,
             @Param("reason") String reason,
