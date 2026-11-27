@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.pitula.doctorvisit.exceptionshandling.EmailAlreadyExistException;
 import pl.pitula.doctorvisit.exceptionshandling.InvalidOldPasswordException;
 import pl.pitula.doctorvisit.exceptionshandling.PatientEmailNotFoundException;
 import pl.pitula.doctorvisit.model.Patient;
@@ -50,13 +51,7 @@ public class PatientService {
     @Transactional
     public Patient findOrCreateUnloggedPatient(UnloggedPatientVisitCommand command) {
 
-        if (command.getMail() != null && !command.getMail().isBlank()) {
-            Optional<Patient> patientByEmail = patientRepository.lockPatientByMail(command.getMail());
-
-            if (patientByEmail.isPresent()) {
-                return patientByEmail.get();
-            }
-        }
+        String mail = blankToNull(command.getMail());
 
         return patientRepository.lockPatientByPersonalData(
                         command.getFirstName(),
@@ -65,11 +60,15 @@ public class PatientService {
                         command.getInsuranceNumber()
                 )
                 .orElseGet(() -> {
+                    if (mail != null && patientRepository.existsByMail(mail)) {
+                        throw new EmailAlreadyExistException(mail);
+                    }
+
                     Patient patient = new Patient(
                             command.getFirstName(),
                             command.getLastName(),
                             command.getBirthDate(),
-                            command.getMail(),
+                            mail,
                             command.getPhoneNumber(),
                             command.getInsuranceCompany(),
                             command.getInsuranceNumber()
