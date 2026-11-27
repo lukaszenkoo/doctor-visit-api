@@ -921,7 +921,7 @@
         };
 
         const response = await fetch(
-            "/api/v1/admin",
+            "/api/v1/admins",
             {
                 method: "POST",
                 headers: {
@@ -955,7 +955,7 @@
         };
 
         const response = await fetch(
-            "/api/v1/admin/" + editingDoctor.id,
+            "/api/v1/admins/" + editingDoctor.id,
             {
                 method: "PUT",
                 headers: {
@@ -1004,7 +1004,7 @@
 
             try {
                 const response = await fetch(
-                    "/api/v1/admin/doctors/" +
+                    "/api/v1/admins/doctors/" +
                     locationDoctorId +
                     "/locations/" +
                     locationSelect.value,
@@ -1049,7 +1049,7 @@
 
         try {
             const response = await fetch(
-                "/api/v1/admin/" + doctorId,
+                "/api/v1/admins/" + doctorId,
                 {
                     method: "DELETE",
                     headers: {
