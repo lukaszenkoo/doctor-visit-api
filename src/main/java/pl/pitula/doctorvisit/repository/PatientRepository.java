@@ -15,6 +15,8 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
 
     Optional<Patient> findByMail(String mail);
 
+    boolean existsByMail(String mail);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM Patient p WHERE p.mail = :mail")
     Optional<Patient> lockPatientByMail(@Param("mail") String mail);

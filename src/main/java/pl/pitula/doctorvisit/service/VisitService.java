@@ -1,5 +1,4 @@
 package pl.pitula.doctorvisit.service;
-
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,11 +20,9 @@ import pl.pitula.doctorvisit.model.dto.VisitFilterDto;
 import pl.pitula.doctorvisit.model.mapper.VisitCommandToVisitMapper;
 import pl.pitula.doctorvisit.model.mapper.VisitCreateValidator;
 import pl.pitula.doctorvisit.model.mapper.VisitFilterHelper;
-
 import pl.pitula.doctorvisit.repository.DoctorRepository;
 import pl.pitula.doctorvisit.repository.PatientRepository;
 import pl.pitula.doctorvisit.repository.VisitRepository;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -101,7 +98,7 @@ public class VisitService {
 
         filterHelper.validate(filter);
 
-        Page<Visit> visits = visitRepository.findVisitsByCriteria(
+        return visitRepository.findVisitsByCriteria(
                 filterHelper.blankToNull(filter.getDoctorName()),
                 filterHelper.blankToNull(filter.getPatientName()),
                 filterHelper.blankToNull(filter.getReason()),
@@ -109,14 +106,13 @@ public class VisitService {
                 filterHelper.getDateTo(filter),
                 pageable
         );
-        return visits.map(VisitDto::toDto);
     }
 
     @Transactional(readOnly = true)
     public Page<VisitDto> getLoggedPatientVisits(String mail, VisitFilterDto filter, Pageable pageable) {
         filterHelper.validate(filter);
 
-        Page<Visit> visits = visitRepository.findPatientVisitsByCriteria(
+        return visitRepository.findPatientVisitsByCriteria(
                 mail,
                 filterHelper.blankToNull(filter.getDoctorName()),
                 filterHelper.blankToNull(filter.getReason()),
@@ -124,7 +120,6 @@ public class VisitService {
                 filterHelper.getDateTo(filter),
                 pageable
         );
-        return visits.map(VisitDto::toDto);
     }
 
     @Transactional(readOnly = true)
@@ -132,7 +127,7 @@ public class VisitService {
 
         filterHelper.validate(filter);
 
-        Page<Visit> visits = visitRepository.findDoctorVisitsByCriteria(
+        return visitRepository.findDoctorVisitsByCriteria(
                 mail,
                 filterHelper.blankToNull(filter.getPatientName()),
                 filterHelper.blankToNull(filter.getReason()),
@@ -140,7 +135,6 @@ public class VisitService {
                 filterHelper.getDateTo(filter),
                 pageable
         );
-        return visits.map(DoctorVisitDto::toDto);
     }
 
     @Transactional

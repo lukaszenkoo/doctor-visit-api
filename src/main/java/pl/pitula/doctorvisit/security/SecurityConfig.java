@@ -81,7 +81,7 @@ public class SecurityConfig {
                         .hasAnyRole("PATIENT", "DOCTOR", "ADMIN", "RECEPTION")
 
                         // --- panele poszczególnych ról ---
-                        .requestMatchers("/api/v1/admin/**")
+                        .requestMatchers("/api/v1/admins/**")
                         .hasRole("ADMIN")
                         .requestMatchers("/api/v1/receptions/**")
                         .hasAnyRole("RECEPTION", "ADMIN")

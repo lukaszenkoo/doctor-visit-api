@@ -4,6 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.pitula.doctorvisit.exceptionshandling.DoctorNotFoundException;
+import pl.pitula.doctorvisit.exceptionshandling.EmailAlreadyExistException;
 import pl.pitula.doctorvisit.exceptionshandling.LocationNotFoundException;
 import pl.pitula.doctorvisit.model.Doctor;
 import pl.pitula.doctorvisit.model.Location;
@@ -22,7 +23,11 @@ public class AdminService {
     private final LocationRepository locationRepository;
 
 
+    @Transactional
     public DoctorDto createDoctor(CreateDoctorByAdminCommand command) {
+        if (doctorRepository.existsByMail(command.getMail())) {
+            throw new EmailAlreadyExistException(command.getMail());
+        }
         final Doctor doctor = new Doctor();
         doctor.setFirstName(command.getFirstName());
         doctor.setLastName(command.getLastName());
@@ -44,14 +49,10 @@ public class AdminService {
     public DoctorDto updateDoctor(Long id, EditDoctorByAdminCommand command) {
         final Doctor doctor = doctorRepository.findById(id)
                 .orElseThrow(() -> new DoctorNotFoundException(id));
-        final Doctor updating = new Doctor();
-        updating.setId(doctor.getId());
+        final Doctor updating = new Doctor(doctor);
         updating.setFirstName(command.getFirstName());
         updating.setLastName(command.getLastName());
         updating.setSpecialty(command.getSpecialty());
-        updating.setMail(doctor.getMail());
-        updating.setPassword(doctor.getPassword());
-        updating.setActive(doctor.isActive());
         updating.setVersion(command.getVersion());
         return DoctorDto.toDto(doctorRepository.saveAndFlush(updating));
     }

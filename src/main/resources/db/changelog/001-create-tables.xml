@@ -32,7 +32,7 @@
                 first_name  varchar(255),
                 last_name   varchar(255),
                 specialty   varchar(255),
-                mail        varchar(255),
+                mail        varchar(255) NOT NULL ,
                 password    varchar(255),
                 location_id bigint,
                 active      boolean default true not null,
@@ -41,7 +41,8 @@
 
                 constraint fk_doctor_praxis
                     foreign key (location_id)
-                        references location (id)
+                        references location (id),
+                constraint uk_doctor_mail unique (mail)
             );
         </sql>
     </changeSet>
@@ -83,6 +84,9 @@
                     foreign key (location_id)
                         references location (id)
             );
+
+            create index idx_visit_doctor_start
+                on visit (doctor_id, start_date);
         </sql>
     </changeSet>
 
