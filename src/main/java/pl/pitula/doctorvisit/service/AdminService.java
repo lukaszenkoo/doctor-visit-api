@@ -4,6 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.pitula.doctorvisit.exceptionshandling.DoctorNotFoundException;
+import pl.pitula.doctorvisit.exceptionshandling.EmailAlreadyExistException;
 import pl.pitula.doctorvisit.exceptionshandling.LocationNotFoundException;
 import pl.pitula.doctorvisit.model.Doctor;
 import pl.pitula.doctorvisit.model.Location;
@@ -22,7 +23,11 @@ public class AdminService {
     private final LocationRepository locationRepository;
 
 
+    @Transactional
     public DoctorDto createDoctor(CreateDoctorByAdminCommand command) {
+        if (doctorRepository.existsByMail(command.getMail())) {
+            throw new EmailAlreadyExistException(command.getMail());
+        }
         final Doctor doctor = new Doctor();
         doctor.setFirstName(command.getFirstName());
         doctor.setLastName(command.getLastName());

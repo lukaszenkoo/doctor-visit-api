@@ -89,19 +89,35 @@ public class PatientService {
                         command.getBirthDate(),
                         command.getInsuranceNumber()
                 )
-                .orElseGet(() -> patientRepository.save(
-                        new Patient(
-                                command.getFirstName(),
-                                command.getLastName(),
-                                command.getBirthDate(),
-                                command.getMail(),
-                                command.getPhoneNumber(),
-                                command.getInsuranceCompany(),
-                                command.getInsuranceNumber()
-                        )
-                ));
+                .orElseGet(() -> createNewPatient(command));
 
         return PatientDto.toDto(patient);
+    }
+
+    private Patient createNewPatient(CreatePatientByReceptionCommand command) {
+        String mail = blankToNull(command.getMail());
+
+
+        if (mail != null && patientRepository.existsByMail(mail)) {
+            throw new EmailAlreadyExistException(mail);
+
+        }
+
+        return patientRepository.save(
+                new Patient(
+                        command.getFirstName(),
+                        command.getLastName(),
+                        command.getBirthDate(),
+                        mail,
+                        command.getPhoneNumber(),
+                        command.getInsuranceCompany(),
+                        command.getInsuranceNumber()
+                )
+        );
+    }
+
+    private String blankToNull(String value) {
+        return (value == null || value.isBlank()) ? null : value;
     }
 
     @Transactional
