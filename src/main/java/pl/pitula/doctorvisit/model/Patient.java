@@ -1,4 +1,5 @@
 package pl.pitula.doctorvisit.model;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -56,5 +57,20 @@ public class Patient {
         this.phoneNumber = phoneNumber;
         this.insuranceCompany = insuranceCompany;
         this.insuranceNumber = insuranceNumber;
+    }
+
+
+    public Patient(Patient patient) {
+        this.id = patient.getId();
+        this.firstName = patient.getFirstName();
+        this.lastName = patient.getLastName();
+        this.birthDate = patient.getBirthDate();
+        this.mail = patient.getMail();
+        this.password = patient.getPassword();
+        this.phoneNumber = patient.getPhoneNumber();
+        this.insuranceCompany = patient.getInsuranceCompany();
+        this.insuranceNumber = patient.getInsuranceNumber();
+        this.visits = patient.getVisits();
+        this.version = patient.getVersion();
     }
 }

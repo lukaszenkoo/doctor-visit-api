@@ -44,14 +44,10 @@ public class AdminService {
     public DoctorDto updateDoctor(Long id, EditDoctorByAdminCommand command) {
         final Doctor doctor = doctorRepository.findById(id)
                 .orElseThrow(() -> new DoctorNotFoundException(id));
-        final Doctor updating = new Doctor();
-        updating.setId(doctor.getId());
+        final Doctor updating = new Doctor(doctor);
         updating.setFirstName(command.getFirstName());
         updating.setLastName(command.getLastName());
         updating.setSpecialty(command.getSpecialty());
-        updating.setMail(doctor.getMail());
-        updating.setPassword(doctor.getPassword());
-        updating.setActive(doctor.isActive());
         updating.setVersion(command.getVersion());
         return DoctorDto.toDto(doctorRepository.saveAndFlush(updating));
     }

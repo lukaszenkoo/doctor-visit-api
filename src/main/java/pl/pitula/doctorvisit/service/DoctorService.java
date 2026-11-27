@@ -44,15 +44,9 @@ public class DoctorService {
     @Transactional
     public DoctorDto editLoggedDoctor(String mail, EditDoctorCommand command) {
         final Doctor doctor = doctorRepository.findByMail(mail).orElseThrow(() -> new DoctorEmailNotFoundException(mail));
-        final Doctor updating = new Doctor();
-        updating.setId(doctor.getId());
+        final Doctor updating = new Doctor(doctor);
         updating.setFirstName(command.getFirstName());
         updating.setLastName(command.getLastName());
-        updating.setSpecialty(doctor.getSpecialty());
-        updating.setMail(doctor.getMail());
-        updating.setPassword(doctor.getPassword());
-        updating.setLocation(doctor.getLocation());
-        updating.setActive(doctor.isActive());
         updating.setVersion(command.getVersion());
         return DoctorDto.toDto(doctorRepository.saveAndFlush(updating));
     }

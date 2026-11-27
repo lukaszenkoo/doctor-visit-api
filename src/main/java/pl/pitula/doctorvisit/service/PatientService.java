@@ -108,13 +108,11 @@ public class PatientService {
     public PatientDto editLoggedPatient(String mail, EditPatientCommand command) {
         final Patient patient = patientRepository.findByMail(mail)
                 .orElseThrow(() -> new PatientEmailNotFoundException(mail));
-        final Patient updating = new Patient();
-        updating.setId(patient.getId());
+
+        final Patient updating = new Patient(patient);
         updating.setFirstName(command.getFirstName());
         updating.setLastName(command.getLastName());
         updating.setBirthDate(command.getBirthDate());
-        updating.setMail(patient.getMail());
-        updating.setPassword(patient.getPassword());
         updating.setPhoneNumber(command.getPhoneNumber());
         updating.setInsuranceCompany(command.getInsuranceCompany());
         updating.setInsuranceNumber(command.getInsuranceNumber());
