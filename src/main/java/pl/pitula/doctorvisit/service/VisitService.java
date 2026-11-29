@@ -94,6 +94,7 @@ public class VisitService {
         return patientRepository.lockPatientById(patientId).orElseThrow(() -> new PatientNotFoundException(patientId));
     }
 
+    @Transactional(readOnly = true)
     public Page<VisitDto> getAllVisits(VisitFilterDto filter, Pageable pageable) {
 
         filterHelper.validate(filter);
