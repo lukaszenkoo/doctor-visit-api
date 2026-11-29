@@ -59,7 +59,6 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authorizeHttpRequests(auth -> auth
-                        // --- publiczne ---
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/*.html").permitAll()
                         .requestMatchers("/h2-console/**").permitAll()
@@ -67,20 +66,14 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/visits/unlogged").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/locations").permitAll()
 
-                        // --- wizyty ---
                         .requestMatchers(HttpMethod.POST, "/api/v1/visits")
                         .hasRole("PATIENT")
                         .requestMatchers(HttpMethod.GET, "/api/v1/visits")
                         .hasAnyRole("ADMIN", "RECEPTION")
 
-                        // --- lekarze: wyszukiwarka i wolne terminy (wiele ról) ---
-                        // MUSZĄ być przed /api/v1/doctors/**
-                        .requestMatchers(HttpMethod.GET, "/api/v1/doctors")
-                        .hasAnyRole("PATIENT", "DOCTOR", "ADMIN", "RECEPTION")
-                        .requestMatchers(HttpMethod.GET, "/api/v1/doctors/*/available-slots")
-                        .hasAnyRole("PATIENT", "DOCTOR", "ADMIN", "RECEPTION")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/doctors").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/doctors/*/available-slots").permitAll()
 
-                        // --- panele poszczególnych ról ---
                         .requestMatchers("/api/v1/admins/**")
                         .hasRole("ADMIN")
                         .requestMatchers("/api/v1/receptions/**")
@@ -90,7 +83,6 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/patients/**")
                         .hasRole("PATIENT")
 
-                        // --- wszystko inne zablokowane ---
                         .anyRequest()
                         .denyAll()
                 )

@@ -333,7 +333,8 @@
     const submitButton = document.getElementById("submitButton");
     const messageBox = document.getElementById("message");
 
-    const today = new Date().toISOString().split("T")[0];
+    // Local date in YYYY-MM-DD format (toISOString() uses UTC and is a day off around midnight).
+    const today = new Date().toLocaleDateString("sv-SE");
     dateInput.min = today;
 
     if (!token) {
@@ -378,13 +379,9 @@
             '<option value="" disabled selected>Zuerst Arzt und Datum auswählen</option>';
 
         try {
+            // Public endpoint: no token, so an expired token can't break the doctor list.
             const response = await fetch(
-                "/api/v1/doctors?locationId=" + locationSelect.value + "&size=100",
-                {
-                    headers: {
-                        "Authorization": "Bearer " + token
-                    }
-                }
+                "/api/v1/doctors?locationId=" + locationSelect.value + "&size=100"
             );
 
             if (!response.ok) {
@@ -437,16 +434,9 @@
         }
 
         try {
+            // Public endpoint: no token needed.
             const response = await fetch(
-                "/api/v1/doctors/" +
-                doctorId +
-                "/available-slots?date=" +
-                date,
-                {
-                    headers: {
-                        "Authorization": "Bearer " + token
-                    }
-                }
+                "/api/v1/doctors/" + doctorId + "/available-slots?date=" + date
             );
 
             if (!response.ok) {
@@ -507,8 +497,14 @@
                 body: JSON.stringify(visitData)
             });
 
+            // Expired or invalid token: the 401 response has an empty body, so handle it before response.json().
+            if (response.status === 401) {
+                localStorage.removeItem("token");
+                throw new Error("Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.");
+            }
+
             if (!response.ok) {
-                const errorData = await response.json();
+                const errorData = await response.json().catch(() => ({})); // body may be empty or not JSON
 
                 throw new Error(
                     errorData.message || "Der Termin konnte nicht gebucht werden."
@@ -531,7 +527,8 @@
             showError(error.message);
 
         } finally {
-            submitButton.disabled = false;
+            // Stays disabled when the token was removed after a 401.
+            submitButton.disabled = !localStorage.getItem("token");
             submitButton.textContent = "Termin buchen";
         }
     });
