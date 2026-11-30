@@ -41,8 +41,8 @@ public class PatientService {
         Page<Patient> patientsByCriteria = patientRepository.findPatientsByCriteria(
                 filter.getFirstName(),
                 filter.getLastName(),
-                filter.getMail(),
-                filter.getInsuranceCompany(),
+                filter.getBirthDate(),
+                filter.getInsuranceNumber(),
                 pageable
         );
         return patientsByCriteria.map(PatientDto::toDto);
