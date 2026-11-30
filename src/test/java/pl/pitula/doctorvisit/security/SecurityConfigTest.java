@@ -1,4 +1,5 @@
 package pl.pitula.doctorvisit.security;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,14 +49,14 @@ class SecurityConfigTest {
     }
 
     // No @WithMockUser = anonymous user; this endpoint is permitAll().
-    // The empty JSON object fails validation, so no visit is created.
+    // The empty JSON object fails validation with 400, so no visit is created.
     @Test
     @DisplayName("anonymous user can access booking without login")
     void anonymousUserCanAccessUnloggedBooking() throws Exception {
         mockMvc.perform(post("/api/v1/visits/unlogged")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
-                .andExpect(passesSecurity());
+                .andExpect(status().isBadRequest());
     }
 
     // =========================================================
@@ -98,8 +99,8 @@ class SecurityConfigTest {
     // POST /api/v1/visits - PATIENT only
     // =========================================================
 
-    // The empty JSON object fails validation, so no visit is created.
-    // The exact status depends on exception handling, so we only check that security let it through.
+    // The empty JSON object fails validation with 400, so no visit is created.
+    // Reaching validation means the request passed security.
     @Test
     @WithMockUser(username = PATIENT, roles = "PATIENT")
     @DisplayName("patient can access visit booking")
@@ -107,7 +108,7 @@ class SecurityConfigTest {
         mockMvc.perform(post("/api/v1/visits")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{}"))
-                .andExpect(passesSecurity());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
