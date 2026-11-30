@@ -5,6 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,22 +22,20 @@ public class PatientFilterDto {
     )
     private String firstName;
 
-    @Size(max = 30, message = "last name can have max 30 characters")
+    @Size(max = 40, message = "last name can have max 40 characters")
     @Pattern(
             regexp = "[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻäöüÄÖÜß' -]*",
             message = "last name has invalid format"
     )
     private String lastName;
 
-    @Size(max = 50, message = "mail can have max 50 characters")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate birthDate;
 
-    private String mail;
-
-    @Size(max = 50, message = "insurance company can have max 50 characters")
+    @Size(max = 30, message = "insurance number can have max 30 characters")
     @Pattern(
-            regexp = "[a-zA-Z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻäöüÄÖÜß .,'-]*",
-            message = "insurance company contains invalid characters"
+            regexp = "[0-9. -]*",
+            message = "insurance number can contain only digits, dots, spaces and hyphens"
     )
-    private String insuranceCompany;
+    private String insuranceNumber;
 }
-

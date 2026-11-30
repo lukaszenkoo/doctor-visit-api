@@ -64,7 +64,9 @@ class VisitServiceConcurrencyTest {
 
     @BeforeEach
     void setUp() {
-        location = locationRepository.saveAndFlush(new Location("Test Clinic"));
+        location = new Location();
+        location.setName("Test Clinic");
+        location = locationRepository.saveAndFlush(location);
 
         for (int i = 0; i < THREADS; i++) {
             Doctor doctor = new Doctor(

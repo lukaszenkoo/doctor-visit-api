@@ -37,19 +37,19 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
             OR LOWER(p.lastName) LIKE CONCAT('%', LOWER(:lastName), '%')
         )
         AND (
-            :mail IS NULL
-            OR LOWER(p.mail) LIKE CONCAT('%', LOWER(:mail), '%')
+            :birthDate IS NULL
+            OR p.birthDate = :birthDate
         )
         AND (
-            :insuranceCompany IS NULL
-            OR LOWER(p.insuranceCompany) LIKE CONCAT('%', LOWER(:insuranceCompany), '%')
+            :insuranceNumber IS NULL
+            OR p.insuranceNumber LIKE CONCAT('%', :insuranceNumber, '%')
         )
         """)
     Page<Patient> findPatientsByCriteria(
             @Param("firstName") String firstName,
             @Param("lastName") String lastName,
-            @Param("mail") String mail,
-            @Param("insuranceCompany") String insuranceCompany,
+            @Param("birthDate") LocalDate birthDate,
+            @Param("insuranceNumber") String insuranceNumber,
             Pageable pageable
     );
 
