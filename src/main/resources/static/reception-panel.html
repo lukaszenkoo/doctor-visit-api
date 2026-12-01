@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -126,6 +125,15 @@
             display: none;
         }
 
+        .hint {
+            margin-top: 15px;
+            color: #64748b;
+        }
+
+        .selected-row td {
+            background: #eef6ff;
+        }
+
         .selected-patient {
             padding: 15px;
             background: #eef6ff;
@@ -183,7 +191,7 @@
             </div>
 
             <div>
-                <label for="searchInsuranceNumber">Versicherungsnummer</label>
+                <label for="searchInsuranceNumber">Versichertennummer</label>
                 <input id="searchInsuranceNumber" type="text">
             </div>
 
@@ -201,6 +209,10 @@
 
         <div id="searchMessage" class="message"></div>
 
+        <p id="searchHint" class="hint hidden">
+            Wählen Sie einen Patienten aus, um einen Termin zu vereinbaren.
+        </p>
+
         <table id="patientsTable" class="hidden">
             <thead>
             <tr>
@@ -209,8 +221,9 @@
                 <th>Geburtsdatum</th>
                 <th>E-Mail</th>
                 <th>Telefon</th>
-                <th>Versicherung</th>
-                <th>Aktion</th>
+                <th>Krankenkasse</th>
+                <th>Versichertennummer</th>
+                <th></th>
             </tr>
             </thead>
 
@@ -253,12 +266,12 @@
             </div>
 
             <div>
-                <label for="insuranceCompany">Versicherung</label>
+                <label for="insuranceCompany">Krankenkasse</label>
                 <input id="insuranceCompany" type="text">
             </div>
 
             <div>
-                <label for="insuranceNumber">Versicherungsnummer</label>
+                <label for="insuranceNumber">Versichertennummer</label>
                 <input id="insuranceNumber" type="text">
             </div>
 
@@ -450,6 +463,7 @@
         patients.forEach(patient => {
 
             const row = document.createElement("tr");
+            row.dataset.patientId = patient.id; // used to highlight the selected patient
 
             row.innerHTML = `
                 <td>${patient.firstName ?? ""}</td>
@@ -457,12 +471,8 @@
                 <td>${patient.birthDate ?? ""}</td>
                 <td>${patient.mail ?? "-"}</td>
                 <td>${patient.phoneNumber ?? ""}</td>
-                <td>
-                    ${patient.insuranceCompany ?? ""}
-                    ${patient.insuranceNumber
-                ? " / " + patient.insuranceNumber
-                : ""}
-                </td>
+                <td>${patient.insuranceCompany ?? ""}</td>
+                <td>${patient.insuranceNumber ?? ""}</td>
 
                 <td>
                     <button
@@ -472,7 +482,7 @@
                             '${escapeText(patient.firstName)}',
                             '${escapeText(patient.lastName)}'
                         )">
-                        Auswählen
+                        Termin vereinbaren
                     </button>
                 </td>
             `;
@@ -481,6 +491,10 @@
         });
 
         table.classList.remove("hidden");
+
+        // The hint is shown only when there is a patient to choose.
+        document.getElementById("searchHint")
+            .classList.toggle("hidden", patients.length === 0);
     }
 
 
@@ -493,6 +507,11 @@
         document.getElementById("selectedPatient")
             .textContent =
             "Patient: " + selectedPatientName;
+
+        // Highlight the selected row, so it is clear who the visit is booked for.
+        document.querySelectorAll("#patientsBody tr").forEach(row =>
+            row.classList.toggle("selected-row", row.dataset.patientId === String(id))
+        );
 
         document.getElementById("visitSection")
             .classList.remove("hidden");
@@ -752,7 +771,7 @@
                 document.createElement("option");
 
             option.value = slot;
-            option.textContent = slot;
+            option.textContent = slot.substring(0, 5); // 09:45:00 -> 09:45
 
             select.appendChild(option);
         });
@@ -841,8 +860,6 @@
             .replaceAll("\\", "\\\\")
             .replaceAll("'", "\\'");
     }
-
 </script>
-
 </body>
 </html>

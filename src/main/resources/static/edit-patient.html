@@ -236,22 +236,17 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="email">E-Mail</label>
-                    <input type="email" id="email" disabled>
-                </div>
-
-                <div class="form-group">
                     <label for="phoneNumber">Telefonnummer</label>
                     <input type="text" id="phoneNumber" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="insuranceCompany">Versicherung</label>
+                    <label for="insuranceCompany">Krankenkasse</label>
                     <input type="text" id="insuranceCompany" required>
                 </div>
 
                 <div class="form-group full-width">
-                    <label for="insuranceNumber">Versicherungsnummer</label>
+                    <label for="insuranceNumber">Versichertennummer</label>
                     <input type="text" id="insuranceNumber" required>
                 </div>
 
@@ -286,7 +281,6 @@
     const firstNameInput = document.getElementById("firstName");
     const lastNameInput = document.getElementById("lastName");
     const birthDateInput = document.getElementById("birthDate");
-    const emailInput = document.getElementById("email");
     const phoneNumberInput = document.getElementById("phoneNumber");
     const insuranceCompanyInput = document.getElementById("insuranceCompany");
     const insuranceNumberInput = document.getElementById("insuranceNumber");
@@ -316,7 +310,6 @@
             firstNameInput.value = patient.firstName || "";
             lastNameInput.value = patient.lastName || "";
             birthDateInput.value = patient.birthDate || "";
-            emailInput.value = patient.email || "";
             phoneNumberInput.value = patient.phoneNumber || "";
             insuranceCompanyInput.value = patient.insuranceCompany || "";
             insuranceNumberInput.value = patient.insuranceNumber || "";
