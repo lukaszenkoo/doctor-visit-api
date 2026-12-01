@@ -160,14 +160,16 @@ The concurrency test is deliberately **not** `@Transactional`: each booking runs
 - Backend validation messages are in English, while the UI is in German.
 - When a patient who booked without an account registers later, a second patient record is created. Linking guest records to registered accounts will require appropriate identity verification.
 - Reception cannot edit patient data yet; patients edit their own data.
-- Patients cannot change their e-mail yet. The e-mail is the login (JWT subject), so it needs a separate flow with password confirmation and a new token.
+- E-mail addresses (logins) cannot be changed yet, neither by patients nor by the admin for doctors. The e-mail is the login (JWT subject), so a change needs a separate flow.
+- E-mail uniqueness is checked only within the account table of a given role (`UNIQUE` constraints, `existsByMail`). An e-mail used by a staff account can still be used for a patient account, which blocks the staff login, because patients are looked up first during authentication.
 
 ## Roadmap
 
 - [ ] Exclude past dates and time slots from the booking forms and today's availability results
 - [ ] Edit patient data by reception (`PUT /api/v1/receptions/patients/{id}`, reusing the patient update logic)
 - [ ] Patient and visit overview in the admin panel (API already available)
-- [ ] Change of a patient's e-mail through a separate endpoint (password confirmation, new JWT)
+- [ ] E-mail uniqueness across all roles (`MailAvailabilityService` used for registration, guest booking, reception and admin)
+- [ ] Change of e-mail: patients through a separate endpoint with password confirmation and a new JWT, doctors by the admin with a uniqueness check
 - [ ] Link guest patient records to registered accounts with appropriate identity verification and e-mail confirmation
 - [ ] SMS confirmation for guest bookings through a `VisitNotificationSender` interface, with a logging implementation for the demo
 - [ ] Swagger / OpenAPI documentation
